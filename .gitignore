@@ -1,0 +1,17 @@
+# Güvenlik
+.env
+
+# Sanal Ortam
+venv/
+env/
+
+# Python Önbellekleri
+__pycache__/
+*.pyc
+
+# Veritabanı ve İndirilen Repolar
+chroma_db/
+downloaded_repo_*/
+
+# IDE Dosyaları
+.vscode/

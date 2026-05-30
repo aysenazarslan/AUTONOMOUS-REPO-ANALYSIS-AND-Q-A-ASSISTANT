@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Bottle framework'ünün en belirgin yapısal (mimari) özelliği nedir?",
+    "ground_truth": "Sadece standart Python kütüphanelerini kullanan, dış bağımlılığı olmayan tek bir dosyadan (bottle.py) oluşmasıdır."
+  },
+  {
+    "id": 2,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Yeni bir HTTP rotası (route) tanımlamak için kullanılan en yaygın decorator hangisidir?",
+    "ground_truth": "@route() veya HTTP metodlarına özel @get(), @post() decorator'larıdır."
+  },
+  {
+    "id": 3,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "URL içindeki değişkenleri yakalamak (dinamik routing) için hangi sözdizimi kullanılır?",
+    "ground_truth": "<degisken_adi> veya filtreli olarak <degisken_adi:int> sözdizimi kullanılır."
+  },
+  {
+    "id": 4,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "Bottle, tanımlanan rotaları (routes) arka planda nasıl eşleştirir?",
+    "ground_truth": "Rotaları derleyip düzenli ifadelere (Regular Expressions - Regex) çevirerek eşleştirir."
+  },
+  {
+    "id": 5,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "GET ve POST dışındaki HTTP metodları (PUT, DELETE vb.) bottle'da desteklenir mi?",
+    "ground_truth": "Evet, route() decorator'ına method='PUT' parametresi verilerek veya doğrudan @put(), @delete() gibi decorator'lar ile desteklenir."
+  },
+  {
+    "id": 6,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "Bir formdan gelen POST verilerine (kullanıcı girdilerine) güvenli bir şekilde nasıl erişilir?",
+    "ground_truth": "request.forms.get('isim') veya request.forms.getunicode('isim') kullanılarak."
+  },
+  {
+    "id": 7,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Bottle uygulamasını başlatmak ve yerel sunucuyu ayağa kaldırmak için hangi fonksiyon çağrılır?",
+    "ground_truth": "run() fonksiyonu çağrılır (örneğin run(host='localhost', port=8080))."
+  },
+  {
+    "id": 8,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "Varsayılan WSGI sunucusu yerine projeyi canlıya alırken (production) bottle hangi sunucu adaptörlerini destekler?",
+    "ground_truth": "Paste, CherryPy, Gunicorn, gevent gibi birçok standart WSGI/Asenkron sunucuyu destekler (server= parametresi ile belirlenir)."
+  },
+  {
+    "id": 9,
+    "category": "SECURITY",
+    "difficulty": "Zor",
+    "question": "Bottle, kullanıcıdan gelen raw URL parametrelerini XSS saldırılarına karşı otomatik olarak filtreler mi?",
+    "ground_truth": "Hayır, request.query verileri hamdır (raw), geliştirici ekrana basarken kendisi filtrelemelidir (veya template motoru otomatik yapmalıdır)."
+  },
+  {
+    "id": 10,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "404 (Bulunamadı) veya 500 (Sunucu Hatası) gibi durumlar için özel hata sayfaları nasıl tanımlanır?",
+    "ground_truth": "@error(404) veya @error(500) decorator'ı kullanılarak."
+  },
+  {
+    "id": 11,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Bottle içinde varsayılan olarak gelen ve dış bağımlılık gerektirmeyen şablon (template) motoru nedir?",
+    "ground_truth": "SimpleTemplate motorudur."
+  },
+  {
+    "id": 12,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "Bir HTML şablonunu render edip döndürmek için hangi fonksiyon kullanılır?",
+    "ground_truth": "template('sablon_adi', degisken='deger') fonksiyonu kullanılır."
+  },
+  {
+    "id": 13,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "SimpleTemplate motorunda XSS açıklarını önlemek için HTML değişkenleri varsayılan olarak kaçış (escape) işlemine tabi tutulur mu?",
+    "ground_truth": "Evet, {{degisken}} formatı varsayılan olarak HTML escape yapar (Geriye uyumluluk için {{!degisken}} escape'sizdir)."
+  },
+  {
+    "id": 14,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Kullanıcıya düz metin yerine otomatik olarak JSON formatında cevap (response) dönmek için ne yapmak gerekir?",
+    "ground_truth": "Route fonksiyonundan bir Python Sözlüğü (Dictionary) dönmek yeterlidir, Bottle bunu otomatik JSON'a çevirir."
+  },
+  {
+    "id": 15,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "İstemciye (client) bir dosya indirtmek veya statik dosya sunmak için hangi fonksiyon kullanılır?",
+    "ground_truth": "static_file(filename, root='klasor_yolu') fonksiyonu kullanılır."
+  },
+  {
+    "id": 16,
+    "category": "SECURITY",
+    "difficulty": "Zor",
+    "question": "static_file fonksiyonu, Path Traversal (Dizin Atlama) zafiyetlerini (örn: ../../etc/passwd) engellemek için nasıl bir mimari kullanır?",
+    "ground_truth": "İstenen dosya yolunu root diziniyle birleştirir ve dosyanın absolute path'inin (mutlak yolunun) root dizini içinde kaldığını doğrular."
+  },
+  {
+    "id": 17,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "Bottle'da HTTP Response başlıklarını (headers) manuel olarak değiştirmek için hangi obje kullanılır?",
+    "ground_truth": "bottle.response objesi kullanılır (örneğin response.set_header())."
+  },
+  {
+    "id": 18,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Bir kullanıcıyı başka bir URL'ye yönlendirmek (HTTP 302 Redirect) için hangi fonksiyon kullanılır?",
+    "ground_truth": "redirect('/yeni_url') fonksiyonu kullanılır."
+  },
+  {
+    "id": 19,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "Kullanıcı tarafında okunan çerezlerin (cookies) değiştirilmesini (tampering) engellemek için hangi yöntem kullanılır?",
+    "ground_truth": "response.set_cookie(..., secret='gizli_anahtar') metodu kullanılarak imzalı (signed) çerez oluşturulur."
+  },
+  {
+    "id": 20,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "İmzalı çerezleri (signed cookies) güvenli bir şekilde okumak için hangi fonksiyon kullanılır?",
+    "ground_truth": "request.get_cookie('isim', secret='gizli_anahtar') kullanılır."
+  },
+  {
+    "id": 21,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "Bütün rotalara (routes) veritabanı bağlantısı gibi özellikleri otomatik eklemek için hangi mimari yapı kullanılır?",
+    "ground_truth": "Bottle Eklentileri (Plugins) mimarisi kullanılır (app.install(plugin))."
+  },
+  {
+    "id": 22,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "Bottle'ın eklenti (plugin) mimarisi bir route callback'ini nasıl sarar (wrap)?",
+    "ground_truth": "Plugin'in apply(callback, route) metodu, orijinal callback fonksiyonunu saran (decorate eden) yeni bir fonksiyon döner."
+  },
+  {
+    "id": 23,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Aynı sunucuda birden fazla bağımsız Bottle uygulamasını (örneğin API ve Web Arayüzü) çalıştırmak için ne kullanılır?",
+    "ground_truth": "Birden fazla Bottle() nesnesi oluşturulur ve gerekirse WSGI middleware'leri ile birleştirilir."
+  },
+  {
+    "id": 24,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "bottle.request objesi global bir değişken gibi görünmesine rağmen eşzamanlı (concurrent) isteklerde neden veriler birbirine karışmaz?",
+    "ground_truth": "Çünkü mimarisi Thread-Local (threading.local) veri yapısı üzerine kurulmuştur, her thread/istek kendi verisine erişir."
+  },
+  {
+    "id": 25,
+    "category": "SECURITY",
+    "difficulty": "Zor",
+    "question": "CSRF (Cross-Site Request Forgery) koruması Bottle'ın çekirdek kodlarında yerleşik olarak (built-in) bulunur mu?",
+    "ground_truth": "Hayır bulunmaz, geliştiricinin özel bir plugin yazması veya manuel CSRF token mantığı eklemesi gerekir."
+  },
+  {
+    "id": 26,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "İstek (request) nesnesindeki yüklü dosyalara (file uploads) erişmek için hangi özellik kullanılır?",
+    "ground_truth": "request.files nesnesi kullanılır."
+  },
+  {
+    "id": 27,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "Kullanıcının yüklediği bir dosya sunucuya kaydedilirken dosya ismindeki tehlikeli karakterleri temizlemek için ne yapılmalıdır?",
+    "ground_truth": "Yüklenen dosya objesinin orijinal filename özelliği doğrudan kullanılmamalı, sistem tarafından temizlenmiş/güvenli hale getirilmiş bir isim üretilmelidir."
+  },
+  {
+    "id": 28,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Şablonlara (Templates) ait kodlar ayrı dosyalardan yüklenmek istendiğinde bu dosyaların uzantısı genelde ne olur?",
+    "ground_truth": "SimpleTemplate için varsayılan olarak .tpl uzantısı kullanılır."
+  },
+  {
+    "id": 29,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "Bottle uygulamasının HTTP isteklerini işlemeden hemen önce veya sonra devreye giren küresel olay dinleyicileri (hooks) nasıl tanımlanır?",
+    "ground_truth": "@app.hook('before_request') ve @app.hook('after_request') decorator'ları ile tanımlanır."
+  },
+  {
+    "id": 30,
+    "category": "SECURITY",
+    "difficulty": "Zor",
+    "question": "run(debug=True) parametresi canlı sunucuda (production) neden kesinlikle kullanılmamalıdır?",
+    "ground_truth": "Çünkü bir hata oluştuğunda sistemin iç yapısını, Python kod detaylarını ve çevre değişkenlerini (Environment variables) tarayıcıya basarak kritik bilgi sızıntısına yol açar."
+  },
+  {
+    "id": 31,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "Bottle'ın WSGI standartlarına tam uyumlu olması, onun mimari olarak ne yapabilmesini sağlar?",
+    "ground_truth": "Apache, Nginx(uWSGI), Gunicorn gibi Python WSGI standardını (PEP 3333) destekleyen tüm web sunucularıyla sorunsuz çalışabilmesini sağlar."
+  },
+  {
+    "id": 32,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Belirli bir URL parametresinin sadece harflerden oluştuğunu garanti altına alan routing regex filtresi nasıl yazılır?",
+    "ground_truth": "@route('/<isim:re:[a-zA-Z]+>') gibi bir sözdizimi ile yazılır."
+  },
+  {
+    "id": 33,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "İstemciden gelen devasa POST isteklerini (örn. 5GB dosya) hafıza taşması (Memory Exhaustion) riskine karşı Bottle nasıl kısıtlar?",
+    "ground_truth": "bottle.BaseRequest.MEMFILE_MAX değeri ile maksimum RAM kullanımını sınırlar, bu boyutu aşan verileri geçici diske yazar."
+  },
+  {
+    "id": 34,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "abort(403, 'Yasak') fonksiyonu mimari olarak arka planda nasıl çalışır?",
+    "ground_truth": "Özel bir HTTPError istisnası (exception) fırlatır ve Bottle çerçevesi bu istisnayı yakalayarak uygun HTTP yanıt formuna çevirir."
+  },
+  {
+    "id": 35,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "HTTP istek başlıklarına (headers) ulaşmak için hangi yapı kullanılır?",
+    "ground_truth": "request.headers sözlüğü/objesi kullanılır."
+  },
+  {
+    "id": 36,
+    "category": "SECURITY",
+    "difficulty": "Zor",
+    "question": "Çerezler (cookies) ayarlanırken httponly=True ve secure=True flag'lerinin amacı nedir?",
+    "ground_truth": "httponly çerezin JavaScript ile çalınmasını (XSS) önler, secure ise sadece HTTPS bağlantıları üzerinden iletilmesini sağlar."
+  },
+  {
+    "id": 37,
+    "category": "ARCHITECTURE",
+    "difficulty": "Orta",
+    "question": "Bottle uygulamasında tüm statik dosyaların hizmet edildiği ana dizini belirten yapılandırma/path tanımı nasıl yapılır?",
+    "ground_truth": "static_file fonksiyonundaki root='/klasor/yolu/' parametresi ile izole edilir."
+  },
+  {
+    "id": 38,
+    "category": "ARCHITECTURE",
+    "difficulty": "Zor",
+    "question": "Bottle'ın kendi içindeki 'Auto Reload' (otomatik yeniden başlatma) özelliği nasıl çalışır?",
+    "ground_truth": "Kodu bir alt süreçte (subprocess) çalıştırır ve ana süreç sys.modules içindeki dosyaları izleyerek değişiklik saptadığında alt süreci öldürüp yeniden başlatır."
+  },
+  {
+    "id": 39,
+    "category": "SECURITY",
+    "difficulty": "Orta",
+    "question": "Bir API rotasında sadece AJAX isteklerine (XMLHttpRequest) yanıt vermek için mimaride ne kontrol edilmelidir?",
+    "ground_truth": "request.is_ajax özelliği veya 'X-Requested-With' HTTP başlığı kontrol edilmelidir."
+  },
+  {
+    "id": 40,
+    "category": "ARCHITECTURE",
+    "difficulty": "Kolay",
+    "question": "Sunucu yanıtı (Response) olarak belleği yormamak adına doğrudan bir jeneratör (yield) dönülebilir mi?",
+    "ground_truth": "Evet, WSGI standardı gereği streaming (veri akışı) için iterable/generator objeler desteklenir."
+  }
+]
